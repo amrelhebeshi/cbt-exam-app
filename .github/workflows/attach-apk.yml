@@ -1,0 +1,18 @@
+name: attach-apk
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK
+        run: curl -fL --retry 3 -o cbt-exam-app.apk "https://drive.usercontent.google.com/download?id=15Wya9TLnkv-qTCdNS-EVXs5SKQitN2Ff&export=download&confirm=t"
+      - name: Attach to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v1.35.14-163 cbt-exam-app.apk --repo "${{ github.repository }}" --clobber
